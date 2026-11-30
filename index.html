@@ -57,7 +57,9 @@ textarea{min-height:120px;resize:vertical}
 label{font-size:14px;color:#d5e3f5}
 button{cursor:pointer;border:0}
 .contact button{width:100%;font-size:16px}
+.contact button:disabled{opacity:.65;cursor:wait}
 .note{font-size:12px;color:#aebed2;margin-top:12px}
+#formStatus{font-size:14px;min-height:24px}
 footer{padding:35px 0;text-align:center;background:#06101f;color:#aebed2}
 footer strong{color:#fff}
 footer a{color:#65b5ff}
@@ -79,7 +81,7 @@ nav.open{display:flex}
 <header>
 <div class="container nav">
 <a href="#home" class="logo">INDEXORA<span> DIGITAL</span></a>
-<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav>
 <a href="#home">Home</a>
 <a href="#services">Services</a>
@@ -91,6 +93,7 @@ nav.open{display:flex}
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <div class="container">
 <div class="tag">SMART DIGITAL. STRONGER VISIBILITY.</div>
@@ -183,12 +186,14 @@ nav.open{display:flex}
 </div>
 <div class="contact-box">
 <form id="contactForm">
-<label>Your Name</label>
-<input type="text" id="name" placeholder="Enter your name" required>
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email" required>
-<label>Service Interested In</label>
-<select id="service" required>
+<label for="name">Your Name</label>
+<input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+<label for="service">Service Interested In</label>
+<select id="service" name="service" required>
 <option value="">Choose a service</option>
 <option>Google Search Console Setup</option>
 <option>SEO Services</option>
@@ -197,14 +202,19 @@ nav.open{display:flex}
 <option>Website Optimization</option>
 <option>Other</option>
 </select>
-<label>Project Details</label>
-<textarea id="message" placeholder="Tell us about your project..." required></textarea>
-<button type="submit" class="btn">Send Inquiry</button>
-<p class="note">Your inquiry will open in your email app. No information is stored on this website.</p>
+
+<label for="message">Project Details</label>
+<textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+
+<button type="submit" class="btn" id="submitButton">Send Inquiry</button>
+
+<p id="formStatus" class="note" role="status" aria-live="polite"></p>
+<p class="note">Your inquiry will be sent to our team by email. We will contact you soon.</p>
 </form>
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -219,23 +229,60 @@ nav.open{display:flex}
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 
-document.getElementById("contactForm").addEventListener("submit",function(e){
+const contactForm=document.getElementById("contactForm");
+const submitButton=document.getElementById("submitButton");
+const formStatus=document.getElementById("formStatus");
+
+contactForm.addEventListener("submit",async function(e){
 e.preventDefault();
+
+if(!contactForm.reportValidity()) return;
 
 const name=document.getElementById("name").value.trim();
 const email=document.getElementById("email").value.trim();
 const service=document.getElementById("service").value;
 const message=document.getElementById("message").value.trim();
 
-const subject=encodeURIComponent("New Project Inquiry - "+service);
-const body=encodeURIComponent(
-"Name: "+name+
-"\nEmail: "+email+
-"\nService: "+service+
-"\nProject Details: "+message
-);
+submitButton.disabled=true;
+submitButton.textContent="Sending...";
+formStatus.textContent="Sending your inquiry. Please wait...";
+formStatus.style.color="#c4d2e5";
 
-window.location.href="mailto:?subject="+subject+"&body="+body;
+try{
+const response=await fetch("https://formsubmit.co/ajax/mdtonmoyhasan2023@gmail.com",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+body:JSON.stringify({
+name:name,
+email:email,
+_replyto:email,
+service:service,
+message:message,
+_subject:"New Indexora Digital Project Inquiry",
+_template:"table"
+})
+});
+
+const data=await response.json();
+
+if(!response.ok || String(data.success)!=="true"){
+throw new Error(data.message||"Message could not be sent.");
+}
+
+contactForm.reset();
+formStatus.textContent="Thank you! Your inquiry has been sent successfully. We will contact you soon.";
+formStatus.style.color="#6ee7a0";
+
+}catch(error){
+formStatus.textContent="Sorry, your message could not be sent right now. Please try again or contact us using the WhatsApp button.";
+formStatus.style.color="#ffb4a8";
+}finally{
+submitButton.disabled=false;
+submitButton.textContent="Send Inquiry";
+}
 });
 
 document.querySelectorAll("nav a").forEach(link=>{
@@ -244,14 +291,13 @@ document.querySelector("nav").classList.remove("open");
 });
 });
 </script>
+
 <a href="https://wa.me/8801772940498"
-   target="_blank"
-   style="position:fixed;bottom:20px;right:20px;
-   background:#25D366;color:white;padding:14px 20px;
-   border-radius:50px;text-decoration:none;
-   font-weight:bold;z-index:9999;
-   box-shadow:0 4px 12px rgba(0,0,0,0.25);">
-   WhatsApp Us
+target="_blank"
+rel="noopener noreferrer"
+style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+WhatsApp Us
 </a>
+
 </body>
 </html>
