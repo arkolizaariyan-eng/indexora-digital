@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Indexora Digital provides professional SEO, Google Search Console setup, website development and digital growth solutions.">
+<meta name="theme-color" content="#101d36">
+<title>Indexora Digital | Professional Digital Solutions</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#081426;color:#fff;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
+header{background:#101d36;padding:18px 0;position:sticky;top:0;z-index:100;border-bottom:1px solid #243b60}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#fff}
+.logo span{color:#42a5ff}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:14px;color:#d5e3f5}
+nav a:hover{color:#42a5ff}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{padding:100px 0 90px;text-align:center;background:radial-gradient(circle at 50% 10%,#174a7d 0%,#101d36 40%,#081426 85%)}
+.tag{display:inline-block;color:#69baff;border:1px solid #2875b8;border-radius:30px;padding:6px 17px;font-size:12px;margin-bottom:20px}
+.hero h1{font-size:clamp(35px,7vw,65px);line-height:1.15;margin-bottom:22px}
+.hero h1 span{color:#42a5ff}
+.hero p{color:#c4d2e5;max-width:650px;margin:0 auto 30px}
+.btn{display:inline-block;padding:13px 25px;border-radius:7px;background:#1685e5;color:#fff;font-weight:bold;margin:5px}
+.btn:hover{background:#0867b7}
+.btn-outline{background:transparent;border:1px solid #42a5ff}
+section{padding:75px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:32px;margin-bottom:10px}
+.section-title p{color:#aebed2}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#11233d;border:1px solid #243d5f;border-radius:13px;padding:25px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#42a5ff}
+.card .icon{font-size:30px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:#b8c7da;font-size:14px}
+.about{background:#101d36}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about h2{font-size:32px;margin-bottom:15px}
+.about p{color:#bdcce0;margin-bottom:15px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.point{background:#162c4a;padding:16px;border-radius:9px;border:1px solid #29466a}
+.point strong{color:#6abaff}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{padding:22px 15px;background:#11233d;border-radius:10px;text-align:center;border:1px solid #29466a}
+.step b{display:block;font-size:25px;color:#42a5ff;margin-bottom:10px}
+.contact{background:#101d36}
+.contact-box{max-width:700px;margin:auto;background:#142945;border:1px solid #29466a;padding:30px;border-radius:13px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border-radius:7px;border:1px solid #385475;background:#0b1b31;color:white;font:inherit}
+textarea{min-height:120px;resize:vertical}
+label{font-size:14px;color:#d5e3f5}
+button{cursor:pointer;border:0}
+.contact button{width:100%;font-size:16px}
+.note{font-size:12px;color:#aebed2;margin-top:12px}
+footer{padding:35px 0;text-align:center;background:#06101f;color:#aebed2}
+footer strong{color:#fff}
+footer a{color:#65b5ff}
+@media(max-width:750px){
+.menu{display:block}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#101d36;padding:20px;flex-direction:column}
+nav.open{display:flex}
+.grid{grid-template-columns:1fr}
+.about-content{grid-template-columns:1fr}
+.process{grid-template-columns:1fr 1fr}
+.hero{padding:75px 0}
+}
+@media(max-width:400px){.process{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">INDEXORA<span> DIGITAL</span></a>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#process">Process</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container">
+<div class="tag">SMART DIGITAL. STRONGER VISIBILITY.</div>
+<h1>Grow Your Business<br>With <span>Digital Solutions</span></h1>
+<p>We help businesses improve their online presence through professional SEO support, Google Search Console setup and modern website solutions.</p>
+<a href="#services" class="btn">Explore Services</a>
+<a href="#contact" class="btn btn-outline">Contact Us</a>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<div class="section-title">
+<h2>Our Services</h2>
+<p>Practical digital solutions for your online growth.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="icon">🔎</div>
+<h3>Google Search Console</h3>
+<p>Property setup, ownership verification, sitemap submission and indexing requests.</p>
+</div>
+<div class="card">
+<div class="icon">📈</div>
+<h3>SEO Services</h3>
+<p>Basic SEO optimization, website structure guidance and search visibility improvements.</p>
+</div>
+<div class="card">
+<div class="icon">🌐</div>
+<h3>Website Development</h3>
+<p>Modern, responsive and professional websites for businesses and individuals.</p>
+</div>
+<div class="card">
+<div class="icon">🗺️</div>
+<h3>Sitemap Setup</h3>
+<p>XML sitemap preparation and submission to help search engines discover website pages.</p>
+</div>
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Website Optimization</h3>
+<p>Website performance, mobile responsiveness and basic technical improvements.</p>
+</div>
+<div class="card">
+<div class="icon">🚀</div>
+<h3>Digital Growth Support</h3>
+<p>Practical guidance to improve your website and build a stronger online presence.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-content">
+<div>
+<div class="tag">ABOUT INDEXORA DIGITAL</div>
+<h2>Building Better Digital Experiences</h2>
+<p>Indexora Digital is a digital solutions brand focused on helping individuals and businesses establish and improve their online presence.</p>
+<p>Our goal is to provide clear communication, practical solutions and reliable service for every project.</p>
+<a href="#contact" class="btn">Work With Us</a>
+</div>
+<div class="points">
+<div class="point">✓ <strong>Professional Support</strong></div>
+<div class="point">✓ <strong>Clear Communication</strong></div>
+<div class="point">✓ <strong>Mobile-Friendly Design</strong></div>
+<div class="point">✓ <strong>Growth-Focused Solutions</strong></div>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="container">
+<div class="section-title">
+<h2>How We Work</h2>
+<p>A simple and transparent process.</p>
+</div>
+<div class="process">
+<div class="step"><b>01</b><h3>Connect</h3><p>Tell us about your project.</p></div>
+<div class="step"><b>02</b><h3>Understand</h3><p>We review your requirements.</p></div>
+<div class="step"><b>03</b><h3>Work</h3><p>We complete the agreed service.</p></div>
+<div class="step"><b>04</b><h3>Deliver</h3><p>We share the completed work.</p></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-title">
+<h2>Let's Work Together</h2>
+<p>Send us your project requirements.</p>
+</div>
+<div class="contact-box">
+<form id="contactForm">
+<label>Your Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+<label>Service Interested In</label>
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>Google Search Console Setup</option>
+<option>SEO Services</option>
+<option>Website Development</option>
+<option>Sitemap Setup</option>
+<option>Website Optimization</option>
+<option>Other</option>
+</select>
+<label>Project Details</label>
+<textarea id="message" placeholder="Tell us about your project..." required></textarea>
+<button type="submit" class="btn">Send Inquiry</button>
+<p class="note">Your inquiry will open in your email app. No information is stored on this website.</p>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<strong>INDEXORA DIGITAL</strong>
+<p>Smart Digital. Stronger Visibility.</p>
+<p>Professional Digital Solutions</p>
+<p>© <span id="year"></span> Indexora Digital. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const service=document.getElementById("service").value;
+const message=document.getElementById("message").value.trim();
+
+const subject=encodeURIComponent("New Project Inquiry - "+service);
+const body=encodeURIComponent(
+"Name: "+name+
+"\nEmail: "+email+
+"\nService: "+service+
+"\nProject Details: "+message
+);
+
+window.location.href="mailto:?subject="+subject+"&body="+body;
+});
+
+document.querySelectorAll("nav a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.querySelector("nav").classList.remove("open");
+});
+});
+</script>
+
+</body>
+</html>
